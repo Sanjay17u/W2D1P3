@@ -1,45 +1,43 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react'
+import { View, StyleSheet } from 'react-native'
+import Card from './src/components/card.jsx'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+
+const users = [
+  { name: 'Sanjay', age: 26 },
+  { name: 'Rahul', age: 27 },
+  { name: 'Vikas', age: 24 }
+];
+
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <>
+      <View style={styles.container}>
+        {
+          users.map(function (items, index) {
+            return <Card
+              key={index}
+              name={items.name}
+              age={items.age}
+            />
+          })
+        }
+      </View>
+    </>
+  )
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+export default App
+
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-  },
-});
-
-export default App;
+      flex: 1,
+      flexWrap: 'wrap',
+      backgroundColor: 'black', 
+      // justifyContent: 'center',
+      // alignItems: 'center',
+    }
+})
